@@ -1,0 +1,9 @@
+services:
+  oidc-provider-mock:
+    image: ghcr.io/geigerzaehler/oidc-provider-mock
+    ports:
+      - 9400:9400
+    network_mode: host
+    # command:
+    #   - "--require-registration=yes"
+    #   - "--require-nonce=yes"

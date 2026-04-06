@@ -1,0 +1,15 @@
+# --- Moke OIDC Provider ---
+### Get Device
+POST http://localhost:9400/oauth2/clients 
+content-type: application/json
+
+{"redirect_uris": ["http://127.0.0.1:1970/auth/oidc/callback"]}
+
+
+###
+GET http://localhost:9400/.well-known/openid-configuration
+
+
+# -- SwingMusic OIDC Login ---
+### Get OIDC Discovery Document
+GET http://localhost:1970/auth/oidc/config
