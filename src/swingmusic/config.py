@@ -88,6 +88,15 @@ class UserConfig(metaclass=Singleton):
     lastfmApiSecret: str = "5e5306fbf3e8e3bc92f039b6c6c4bd4e"
     lastfmSessionKeys: dict[str, str] = field(default_factory=dict)
 
+    # OIDC / SSO
+    oidcEnabled: bool = False
+    oidcProviderName: str = ""          # Display name shown on login button e.g. "Authentik"
+    oidcDiscoveryUrl: str = ""          # Base URL; discovery doc fetched from {url}/.well-known/openid-configuration
+    oidcClientId: str = ""
+    oidcClientSecret: str = ""          # Never return this via API
+    oidcAutoProvision: bool = True      # Create a local user on first SSO login
+    oidcDefaultRoles: list = field(default_factory=lambda: ["user"])
+
     def __post_init__(self, _config_path, _artist_split_ignore_file_name):
         """
         Loads the config file and sets the values to this instance

@@ -316,6 +316,11 @@ def get_all_users(query: GetAllUsersQuery):
     settings = {
         "enableGuest": False,
         "usersOnLogin": config.usersOnLogin,
+        "oidc": {
+            "enabled": config.oidcEnabled,
+            "providerName": config.oidcProviderName,
+            "authorizeUrl": "/auth/oidc/authorize" if config.oidcEnabled else None,
+        },
     }
 
     res = {

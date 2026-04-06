@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "swingmusic"
 description = "Swing Music"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.12"
 dynamic = ["version"]
 
 dependencies = [
@@ -39,6 +39,7 @@ dependencies = [
     "pystray>=0.19.5",
     "waitress>=3.0.2; sys_platform == 'win32'",
     "bjoern >=3.2.2; sys_platform != 'win32'",
+    "authlib>=1.3.0",
 ]
 
 [project.optional-dependencies]

@@ -47,6 +47,9 @@ def config_jwt(web):
     jwt_expiry = int(dt.timedelta(days=30).total_seconds())
     web.config["JWT_ACCESS_TOKEN_EXPIRES"] = jwt_expiry
 
+    # Required for Flask session (used by Authlib to store OAuth state/nonce)
+    web.secret_key = UserConfig().serverId
+
     jwt = JWTManager(web)
 
     @jwt.user_lookup_loader
@@ -86,6 +89,9 @@ def load_endpoints(web: OpenAPI):
         # Auth
         web.register_api(swing_api.auth.api)
 
+        # OIDC / SSO
+        web.register_api(swing_api.oidc.api)
+
 
 def load_plugins(web: OpenAPI):
         # TODO: rework plugin support
@@ -123,6 +129,7 @@ def check_auth_need() -> bool:
         "/auth/pair",
         "/auth/logout",
         "/auth/refresh",
+        "/auth/oidc",  # covers /authorize, /callback, /config
         "/docs",
     }
     files = {

@@ -103,6 +103,18 @@ class UserTable(Base):
             cls.execute(delete(cls).where(cls.username == username), commit=True)
         )
 
+    @classmethod
+    def get_by_oidc_sub(cls, sub: str):
+        """
+        Find a user by their OIDC subject identifier stored in extra['oidc_sub'].
+        """
+        # O(n) scan
+        # should be acceptable; the user table is always small.
+        for user in cls.get_all():
+            if (user.extra or {}).get("oidc_sub") == sub:
+                return user
+        return None
+
 
 class PluginTable(Base):
     __tablename__ = "plugin"
