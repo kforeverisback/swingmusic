@@ -113,6 +113,9 @@ def get_all_settings():
     config["lastfmSessionKey"] = config["lastfmSessionKeys"].get(str(current_user), "")
     del config["lastfmSessionKeys"]
 
+    # Never expose the OIDC client secret
+    config.pop("oidcClientSecret", None)
+
     return config
 
 

@@ -21,6 +21,7 @@ from swingmusic.api import (
     auth,
     stream,
     backup_and_restore,
+    oidc,
 )
 
 from swingmusic.api.plugins import lyrics as lyrics_plugin
@@ -28,7 +29,7 @@ from swingmusic.api.plugins import mixes as mixes_plugin
 
 __all__ = [
     "album", "artist", "collections", "colors", "favorites", "folder", "imgserver", "playlist", "search", "settings",
-    "lyrics", "plugins", "scrobble", "home", "getall", "auth", "stream", "backup_and_restore",
+    "lyrics", "plugins", "scrobble", "home", "getall", "auth", "stream", "backup_and_restore", "oidc",
 
     "lyrics_plugin",
     "mixes_plugin"
